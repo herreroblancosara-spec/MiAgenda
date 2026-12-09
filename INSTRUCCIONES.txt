@@ -1,0 +1,41 @@
+MI AGENDA V0.13 - SINCRONIZACIÓN SELECTIVA
+==========================================
+
+No sustituyas la aplicación del iPhone hasta guardar su copia JSON.
+
+1. En Supabase crea un PROYECTO NUEVO para MiAgenda (distinto de Bedón).
+2. En SQL Editor ejecuta CONFIGURAR_SUPABASE.sql.
+3. En Authentication > Users crea un usuario con tu correo y contraseña. 
+   Desactiva el registro público si no necesitas que se creen otras cuentas.
+4. En Project Settings / API Keys copia la URL del proyecto y la clave
+   PUBLICABLE (sb_publishable_...) o la antigua anon JWT; NUNCA la clave secreta.
+5. Edita config.js, por ejemplo:
+      window.MI_AGENDA_CLOUD = {
+        url: 'https://TU-PROYECTO.supabase.co',
+        publishableKey: 'sb_publishable_TU_CLAVE'
+      };
+   Esta clave es pública y es normal que esté en GitHub. NO almacenes contraseñas aquí.
+6. Sube index.html, config.js, sw.js, manifest.webmanifest y los iconos a GitHub.
+   Mantén la misma ruta /MiAgenda/. No subas copias de seguridad JSON.
+7. Primero comprueba el inicio de sesión desde el ordenador.
+8. Si en el ordenador NO tienes la agenda original, NO selecciones «Enviar mi agenda
+   local a la nube». Preferiblemente abre la versión nueva en el iPhone (tras la
+   copia), inicia sesión y envía la agenda local desde ESE iPhone.
+9. Si la nube ya se inicializó vacía en el ordenador, en el iPhone puedes importar
+   la copia JSON desde el botón de importación de la AGENDA. Esta importación
+   excluye contactos y sube los demás datos a la nube.
+10. En la vista Contactos del iPhone, la exportación e importación privada se hacen
+    con los botones «Exportar contactos» y «Importar contactos» por separado.
+11. Usa la misma cuenta en el ordenador y en el iPhone. La agenda consultará cambios
+    de otro dispositivo al volver a abrirla y de forma periódica mientras esté activa.
+12. Antes de cerrar después de editar, comprueba el estado «Sincronizada ✓».
+    Si aparece conflicto, exporta la agenda antes de recargar.
+
+IMPORTANTE: Los contactos permanecen en localStorage de la instalación del iPhone.
+No se suben a Supabase ni se incluyen en la exportación general. Su copia JSON
+privada debe guardarse en un lugar seguro y NO en un repositorio público.
+Esta separación evita sincronizarlos, pero no protege el teléfono si otra persona
+consigue acceder a él ni sustituye las políticas de seguridad de tu organización.
+
+Este paquete no incluye credenciales. Mientras config.js esté vacío, funciona
+como la versión local anterior y muestra «MODO LOCAL», SIN sincronización.
